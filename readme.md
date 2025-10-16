@@ -219,3 +219,28 @@ $$r\sigma_2 = \sigma_1$$
 ---
 
 # Formal Solution of Problem of Estimation
+
+well you know probability, chances of something happening or taken if are known to be `success` then reamining are `failure`
+a sample of `n` is taken, `x` success and `y` failures, it's chances of obtaining such sample are:
+$$\frac{n!}{x!y!} p^x (1-p)^y$$
+
+to maxify or make it maximum: $$\hat{p}$=$$x/n$$
+
+the probability that value of `p` lay in any range `dp` was asummed to be `dp` before the data was taken
+so after observing the sample we get the probability is proportional to $p^z (1-p)^y \, dp$
+
+$$
+dP(p) \propto p^z (1-p)^y \, dp
+$$
+
+consider for a particular quantity `p`, for instance:
+`sin theta=2p-1`
+chances for sample with x success and y failure=
+
+$$
+\frac{n!}{2^n x!y!} (1+\sin \theta)^x(1-\sin \theta)^y
+$$
+
+$$
+n! (1+sin \theta)^x(1-sin \theta)^y \frac 2^n x!y!
+$$
