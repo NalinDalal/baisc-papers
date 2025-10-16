@@ -67,6 +67,13 @@ He introduces:
 `w`: the “ratio of regression” — how strongly relatives resemble each other.
 
 His core relationship:
+
+```
+$$
+w^2 p^2 + f^2 = p^2
+$$
+```
+
 [
 w^2 p^2 + f^2 = p^2
 ]
