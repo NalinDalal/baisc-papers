@@ -71,11 +71,9 @@ He introduces:
 
 His core relationship:
 
-
 $$
 w^2 p^2 + f^2 = p^2
 $$
-
 
 variation among relatives + regression effect still reproduces the total population variance.
 
@@ -92,7 +90,6 @@ $$
 $$
 f \approx 1.27"
 $$
-
 
 He repeated this for siblings, uncles, grandparents, etc., estimating how resemblance weakens as genetic distance increases.
 
@@ -142,3 +139,79 @@ a mere implementation of same is [here](./linear-reg-galton.py)
 
 same thing generates the below given image:
 ![img](./Galton_Figure.jpg)
+
+---
+
+---
+
+# Theoritical Statistics
+
+well data can be distrubted as we know like linear regression, like x vs y
+so now this data can have error
+
+so Fisher gave **Criterion of Consistency**
+you can estimate standard deviation of a normally distributed population, from ungrouped sample:
+
+### Mean Error (ME)
+
+The **Mean Error** measures the average difference between predicted values ((\hat{y}\_i)) and actual values ((y_i)):
+
+[
+\text{ME} = \frac{1}{n} \sum_{i=1}^{n} (\hat{y}_i - y_i)
+]
+
+- (n) = number of data points
+- (\hat{y}\_i) = predicted value for the (i)-th data point
+- (y_i) = actual value for the (i)-th data point
+
+**Note:** ME can be positive or negative; it shows bias in predictions.
+
+### Mean Squared Error (MSE)
+
+The **Mean Squared Error** measures the average squared difference between predicted and actual values:
+
+[
+\text{MSE} = \frac{1}{n} \sum_{i=1}^{n} (\hat{y}_i - y_i)^2
+]
+
+- Squaring ensures that both overestimates and underestimates contribute positively
+- MSE penalizes larger errors more than smaller ones
+
+### Quick Comparison
+
+| Metric | Formula                                 | Interpretation                                     |
+| ------ | --------------------------------------- | -------------------------------------------------- |
+| ME     | (\frac{1}{n} \sum (\hat{y}\_i - y_i))   | Average error; shows bias                          |
+| MSE    | (\frac{1}{n} \sum (\hat{y}\_i - y_i)^2) | Average squared error; emphasizes large deviations |
+
+always choose statistics where the error is minimised - **Criterion of Efficiency**
+
+statistics chosen should summarise whole relevant information supplied by sample - **Criteria of Sufficiency**
+
+Given a bivariate normal distribution proportional to $n^{-1}$:
+
+$$df = \frac{1}{2\pi\sigma_1\sigma_2\sqrt{1-r^2}} e^{-\frac{1}{1-r^2}\left(\frac{\theta_1-\bar{\theta}^2}{2\sigma_1^2} - \frac{2r(\theta_1-\bar{\theta})(\theta_2-\bar{\theta})}{2\sigma_1\sigma_2} + \frac{\theta_2-\bar{\theta}^2}{2\sigma_2^2}\right)} d\theta_1 d\theta_2$$
+
+### Marginal Distribution of $\theta_1$
+
+The distribution of $\theta_1$ is:
+
+$$df = \frac{1}{\sigma_1\sqrt{2\pi}} e^{-\frac{\theta_1-\bar{\theta}^2}{2\sigma_1^2}} d\theta_1$$
+
+### Conditional Distribution of $\theta_2$ given $\theta_1$
+
+For a given value of $\theta_1$, the distribution of $\theta_2$ is:
+
+$$df = \frac{1}{\sigma_2\sqrt{2\pi}\sqrt{1-r^2}} e^{-\frac{1}{2(1-r^2)}\left(\frac{r\theta_1-\bar{\theta}}{\sigma_1} - \frac{\theta_2-\bar{\theta}}{\sigma_2}\right)^2} d\theta_2$$
+
+### Condition for Independence
+
+If this does not involve $\theta_1$, we must have:
+
+$$r\sigma_2 = \sigma_1$$
+
+**Conclusion:** This shows that $\sigma_1$ is necessarily less than $\sigma_2$, and that the efficiency of $\theta_2$ is measured by $r^2$, when $r$ is its correlation in large samples with $\theta_1$.
+
+---
+
+# Formal Solution of Problem of Estimation
