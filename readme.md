@@ -156,9 +156,11 @@ you can estimate standard deviation of a normally distributed population, from u
 
 The **Mean Error** measures the average difference between predicted values ((\hat{y}\_i)) and actual values ((y_i)):
 
+$$
 [
 \text{ME} = \frac{1}{n} \sum_{i=1}^{n} (\hat{y}_i - y_i)
 ]
+$$
 
 - (n) = number of data points
 - (\hat{y}\_i) = predicted value for the (i)-th data point
@@ -170,9 +172,11 @@ The **Mean Error** measures the average difference between predicted values ((\h
 
 The **Mean Squared Error** measures the average squared difference between predicted and actual values:
 
+$$
 [
 \text{MSE} = \frac{1}{n} \sum_{i=1}^{n} (\hat{y}_i - y_i)^2
 ]
+$$
 
 - Squaring ensures that both overestimates and underestimates contribute positively
 - MSE penalizes larger errors more than smaller ones
