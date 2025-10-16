@@ -215,7 +215,7 @@ df \propto
 + \frac{(\theta_2-\bar{\theta})^2}{2\sigma_2^2}
 \right]
 \right)
-\, d\theta_1 d\theta_2
+\, d\theta_1\, d\theta_2
 $$
 
 ### Marginal Distribution of (\theta_1)
