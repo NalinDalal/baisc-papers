@@ -199,7 +199,7 @@ $$
 For a bivariate normal distribution:
 
 $$
-df \propto \frac{1}{2\pi\sigma_1\sigma_2\sqrt{1-r^2}} \exp\Bigg{-\frac{1}{1-r^2} \Big[ \frac{(\theta_1-\bar{\theta})^2}{2\sigma_1^2} - \frac{2r (\theta_1-\bar{\theta})(\theta_2-\bar{\theta})}{2\sigma_1\sigma_2} + \frac{(\theta_2-\bar{\theta})^2}{2\sigma_2^2} \Big] \Bigg} d\theta_1 d\theta_2
+df \propto \frac{1}{2\pi\sigma_1\sigma_2\sqrt{1-r^2}} \exp\Bigg\{-\frac{1}{1-r^2} \Big[ \frac{(\theta_1-\bar{\theta})^2}{2\sigma_1^2} - \frac{2r (\theta_1-\bar{\theta})(\theta_2-\bar{\theta})}{2\sigma_1\sigma_2} + \frac{(\theta_2-\bar{\theta})^2}{2\sigma_2^2} \Big] \Bigg\} d\theta_1 d\theta_2
 $$
 
 ### Marginal Distribution of (\theta_1)
