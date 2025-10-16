@@ -190,9 +190,7 @@ $$
 | Metric | Formula                                 | Interpretation                                    |
 | ------ | --------------------------------------- | ------------------------------------------------- |
 | ME     |   `(1/n) Σ (ŷᵢ - yᵢ)`  | Average error; shows bias                         |
-| MSE    | (\frac{1}{n} \sum (\hat{y}\_i - y_i)^2)  (1/n) sum (y_hat_i - y_i)^2 ;;;;;  $$
-\text{MSE} = \frac{1}{n} \sum_{i=1}^{n} (\hat{y}_i - y_i)^2
-$$| Average squared error; penalizes large deviations |
+| MSE    | $$(\frac{1}{n} \sum (\hat{y}\_i - y_i)^2)  (1/n) sum (y_hat_i - y_i)^2$$| Average squared error; penalizes large deviations |
 
 ---
 
