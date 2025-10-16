@@ -68,11 +68,11 @@ He introduces:
 
 His core relationship:
 
-```md
+
 $$
 w^2 p^2 + f^2 = p^2
 $$
-```
+
 
 [
 w^2 p^2 + f^2 = p^2
