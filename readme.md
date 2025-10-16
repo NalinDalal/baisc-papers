@@ -164,9 +164,9 @@ Data can be distributed in various ways, e.g., **linear regression** ((x) vs (y)
 
 The **Mean Error** measures the average difference between predicted ((\hat{y}\_i)) and actual ((y_i)) values:
 
-[
+$$
 \text{ME} = \frac{1}{n} \sum_{i=1}^{n} (\hat{y}_i - y_i)
-]
+$$
 
 - (n) = number of data points
 - (\hat{y}\_i) = predicted value for the (i)-th data point
@@ -178,9 +178,9 @@ The **Mean Error** measures the average difference between predicted ((\hat{y}\_
 
 The **Mean Squared Error** measures the average squared difference:
 
-[
+$$
 \text{MSE} = \frac{1}{n} \sum_{i=1}^{n} (\hat{y}_i - y_i)^2
-]
+$$
 
 - Penalizes large deviations more than small ones.
 - Useful to assess overall accuracy of predictions.
@@ -198,15 +198,15 @@ The **Mean Squared Error** measures the average squared difference:
 
 For a bivariate normal distribution:
 
-[
+$$
 df \propto \frac{1}{2\pi\sigma_1\sigma_2\sqrt{1-r^2}} \exp\Bigg{-\frac{1}{1-r^2} \Big[ \frac{(\theta_1-\bar{\theta})^2}{2\sigma_1^2} - \frac{2r (\theta_1-\bar{\theta})(\theta_2-\bar{\theta})}{2\sigma_1\sigma_2} + \frac{(\theta_2-\bar{\theta})^2}{2\sigma_2^2} \Big] \Bigg} d\theta_1 d\theta_2
-]
+$$
 
 ### Marginal Distribution of (\theta_1)
 
-[
+$$
 df = \frac{1}{\sigma_1\sqrt{2\pi}} \exp\Big[-\frac{(\theta_1-\bar{\theta})^2}{2\sigma_1^2}\Big] , d\theta_1
-]
+$$
 
 ### Conditional Distribution of (\theta_2) given (\theta_1)
 
