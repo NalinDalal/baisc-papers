@@ -62,8 +62,11 @@ Hence concept was invented.
 Galton wanted a general mathematical law linking relatives’ heights.
 
 He introduces:
+
 `p`: the quartile deviation in the population.
+
 `f`: the quartile deviation within a kinship group (e.g., among brothers).
+
 `w`: the “ratio of regression” — how strongly relatives resemble each other.
 
 His core relationship:
@@ -78,9 +81,18 @@ variation among relatives + regression effect still reproduces the total populat
 
 He found empirically:
 
-- \( p \approx 1.7" \)
-- \( w = \frac{2}{3} \)
-- Hence, \( f \approx 1.27" \)
+$$
+p \approx 1.7"
+$$
+
+$$
+w = \frac{2}{3}
+$$
+
+$$
+f \approx 1.27"
+$$
+
 
 He repeated this for siblings, uncles, grandparents, etc., estimating how resemblance weakens as genetic distance increases.
 
