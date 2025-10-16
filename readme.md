@@ -272,9 +272,9 @@ df = \frac{\cos \theta}{2} d\theta
 - **Bayesian view:** Likelihood (\propto p^x (1-p)^y), maximum at (p = x/n)
 - Standard deviation:
 
-[
+$$
 \sigma = \sqrt{\frac{p(1-p)}{n}}
-]
+$$
 
 > Fisher worked on both **continuous** and **discrete** distributions, laying the foundation of modern statistics.
 
