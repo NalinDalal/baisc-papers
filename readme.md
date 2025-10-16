@@ -201,6 +201,7 @@ For a bivariate normal distribution:
 $$
 df \propto \frac{1}{2\pi\sigma_1\sigma_2\sqrt{1-r^2}} \exp\Bigg\{-\frac{1}{1-r^2} \Big[ \frac{(\theta_1-\bar{\theta})^2}{2\sigma_1^2} - \frac{2r (\theta_1-\bar{\theta})(\theta_2-\bar{\theta})}{2\sigma_1\sigma_2} + \frac{(\theta_2-\bar{\theta})^2}{2\sigma_2^2} \Big] \Bigg\} d\theta_1 d\theta_2
 $$
+`df ∝ 1/(2πσ₁σ₂√(1−r²)) × exp{ −1/(1−r²) [ ((θ₁−θ̄)²)/(2σ₁²) − (2r(θ₁−θ̄)(θ₂−θ̄))/(2σ₁σ₂) + ((θ₂−θ̄)²)/(2σ₂²) ] } dθ₁ dθ₂`
 
 ### Marginal Distribution of (\theta_1)
 
