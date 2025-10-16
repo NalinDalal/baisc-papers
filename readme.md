@@ -242,5 +242,5 @@ $$
 $$
 
 $$
-n! (1+sin \theta)^x(1-sin \theta)^y \frac 2^n x!y!
+\frac{n!}{2^n x!y!} (1+sin \theta)^x(1-sin \theta)^y }
 $$
