@@ -74,23 +74,13 @@ w^2 p^2 + f^2 = p^2
 $$
 
 
-[
-w^2 p^2 + f^2 = p^2
-]
-
-```
-[
-w^2 p^2 + f^2 = p^2
-]
-```
-
 variation among relatives + regression effect still reproduces the total population variance.
 
 He found empirically:
 
-- ( p \approx 1.7" )
-- ( w = 2/3 )
-- Hence, ( f \approx 1.27" )
+- \( p \approx 1.7" \)
+- \( w = \frac{2}{3} \)
+- Hence, \( f \approx 1.27" \)
 
 He repeated this for siblings, uncles, grandparents, etc., estimating how resemblance weakens as genetic distance increases.
 
