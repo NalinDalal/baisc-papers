@@ -210,15 +210,15 @@ df = \frac{1}{\sigma_1\sqrt{2\pi}} \exp\Big[-\frac{(\theta_1-\bar{\theta})^2}{2\
 
 ### Conditional Distribution of (\theta_2) given (\theta_1)
 
-[
+$$
 df = \frac{1}{\sigma_2\sqrt{2\pi}\sqrt{1-r^2}} \exp\Bigg[-\frac{1}{2(1-r^2)}\Big(\frac{r(\theta_1-\bar{\theta})}{\sigma_1} - \frac{\theta_2-\bar{\theta}}{\sigma_2}\Big)^2\Bigg] d\theta_2
-]
+$$
 
 **Independence Condition:** If the conditional distribution of (\theta_2) does not depend on (\theta_1):
 
-[
+$$
 r \sigma_2 = \sigma_1
-]
+$$
 
 > Conclusion: (\sigma_1 < \sigma_2), and the efficiency of (\theta_2) is measured by (r^2) (correlation with (\theta_1)).
 
@@ -228,46 +228,46 @@ r \sigma_2 = \sigma_1
 
 For a sample of (n) observations with (x) successes and (y) failures:
 
-[
+$$
 P(\text{sample}) = \frac{n!}{x! y!} p^x (1-p)^y
-]
+$$
 
 - **Maximum Likelihood Estimate (MLE):**
 
-[
+$$
 \hat{p} = \frac{x}{n}
-]
+$$
 
 - Prior probability before observing data: (dp)
 - Posterior probability (after observing data):
 
-[
+$$
 dP(p) \propto p^x (1-p)^y , dp
-]
+$$
 
 ### Example: Transform (p) to (\sin \theta)
 
-[
+$$
 \sin \theta = 2p-1 \implies P(\text{sample}) = \frac{n!}{2^n x! y!} (1+\sin \theta)^x (1-\sin \theta)^y
-]
+$$
 
 - Log-likelihood:
 
-[
+$$
 \ell(\theta) = x \log(1+\sin \theta) + y \log(1-\sin \theta) - n \log 2
-]
+$$
 
 - Differentiate w.r.t (\theta):
 
-[
+$$
 \frac{x \cos \theta}{1 + \sin \theta} - \frac{y \cos \theta}{1 - \sin \theta} = 0
-]
+$$
 
 - Solve:
 
-[
+$$
 df = \frac{\cos \theta}{2} d\theta
-]
+$$
 
 - **Bayesian view:** Likelihood (\propto p^x (1-p)^y), maximum at (p = x/n)
 - Standard deviation:
