@@ -205,7 +205,17 @@ $$
 check for correct:
 
 $$
-df \propto \frac{1}{2\pi\sigma_1\sigma_2\sqrt{1-r^2}} \exp\left\{-\frac{1}{1-r^2} \left[ \frac{(\theta_1-\bar{\theta})^2}{2\sigma_1^2} - \frac{2r (\theta_1-\bar{\theta})(\theta_2-\bar{\theta})}{2\sigma_1\sigma_2} + \frac{(\theta_2-\bar{\theta})^2}{2\sigma_2^2} \right] \right\} d\theta_1 d\theta_2
+df \propto
+\frac{1}{2\pi\sigma_1\sigma_2\sqrt{1-r^2}}
+\exp\left(
+-\frac{1}{1-r^2}
+\left[
+\frac{(\theta_1-\bar{\theta})^2}{2\sigma_1^2}
+- \frac{2r(\theta_1-\bar{\theta})(\theta_2-\bar{\theta})}{2\sigma_1\sigma_2}
++ \frac{(\theta_2-\bar{\theta})^2}{2\sigma_2^2}
+\right]
+\right)
+\, d\theta_1 d\theta_2
 $$
 
 ### Marginal Distribution of (\theta_1)
