@@ -6,5 +6,6 @@ after reading some staticstics we started with [decision tree](./decision-tree.m
 
 then we started with notes of andrew ng,
 we read about [Generalized Linear Models](./generalized-linear-model.md)
-start with chap 7 in andrew ng notes
 
+start with chap 7 in andrew ng notes
+read papers in parallel too
