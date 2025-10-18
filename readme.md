@@ -11,4 +11,6 @@ we read about [Generalized Linear Models](./generalized-linear-model.md)
 
 [Generalisation & Regularisation](./gnrl-reg.md)
 
-read papers in parallel too
+[unsupervised](unsupervised.md)
+
+[reinforcement](reinforcement.md)
