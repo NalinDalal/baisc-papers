@@ -138,4 +138,3 @@ a mere implementation of same is [here](./linear-reg-galton.py)
 same thing generates the below given image:
 ![img](./Galton_Figure.jpg)
 
----
