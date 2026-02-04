@@ -24,7 +24,7 @@ A decision tree is a recursive partitioning structure that assigns objects to cl
 > Each branch represents a possible outcome  
 > Each leaf specifies a class
 
-The TDIDT approach is non-incremental: systems are presented with a complete training set and develop the tree from root to leaves, guided by frequency information but not by presentation order. This contrasts with incremental methods where examples are analyzed sequentially and order matters critically.
+The TDIDT(Top-Down Induction of Decision Trees) approach is non-incremental: systems are presented with a complete training set and develop the tree from root to leaves, guided by frequency information but not by presentation order. This contrasts with incremental methods where examples are analyzed sequentially and order matters critically.
 
 Objects are described through a collection of attributes, each taking values from a discrete set. For instance, Saturday mornings might be characterized by:
 
@@ -35,17 +35,17 @@ Objects are described through a collection of attributes, each taking values fro
 
 The induction task: given a training set of objects with known classes, develop a classification rule that generalizes to unseen objects. This requires that attributes be **adequate** — the training set contains no two objects with identical attribute values but different classes.
 
-Consider a training set of 14 Saturday mornings classified as suitable (P) or unsuitable (N) for some activity. A decision tree testing `outlook` first, then `humidity` and `windy` as needed, captures the classification structure:
+Consider a training set of 14 Saturday mornings classified as suitable (Y) or unsuitable (N) for some activity. A decision tree testing `outlook` first, then `humidity` and `windy` as needed, captures the classification structure:
 
 ```
 outlook
 ├─ sunny → humidity
 │           ├─ high → N
-│           └─ normal → P
-├─ overcast → P
+│           └─ normal → Y
+├─ overcast → Y
 └─ rain → windy
             ├─ true → N
-            └─ false → P
+            └─ false → Y
 ```
 
 Only relevant attributes appear on each path from root to leaf. The tree must not merely memorize the training set but capture meaningful relationships that enable correct classification of new objects. Simpler trees are preferred under the principle that they more likely represent genuine structure rather than noise.
@@ -221,13 +221,13 @@ Study on 551-object, 39-attribute chess domain. Noise level $m$% means each valu
 **Peak explanation:** At moderate noise (~50%), the algorithm still finds apparently relevant attributes but the tree performs randomly on equally noisy test data. Expected error for tree classifying as P with probability $p/(p+n)$:
 
 $$
-E_{\text{tree}} = p \cdot \left(1 - \frac{p}{p+n}\right) + n \cdot \frac{p}{p+n} = \frac{2pn}{(p+n)^2}
+E_{\text{tree}} = p \cdot \left(1 - \frac{p}{p+n}\right) + n \cdot \frac{p}{p+n} = \frac{2pn}{(p+n)}
 $$
 
 At very high noise, all attributes fail chi-square tests. The tree assigns everything to majority class (assume P), giving expected error:
 
 $$
-E_{\text{majority}} = \frac{n}{p+n} < \frac{2pn}{(p+n)^2}
+E_{\text{majority}} = \frac{n}{p+n} < \frac{2pn}{(p+n)}
 $$
 
 The decline reflects the protective effect of the relevance test.

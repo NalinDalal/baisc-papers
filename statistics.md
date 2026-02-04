@@ -1,15 +1,13 @@
 
-# Theoretical Statistics – Summary
+# Theoretical Statistics — Summary
 
 ## 1. Data and Errors
 
-Data can be distributed in various ways, e.g., **linear regression** ((x) vs (y)), but real data always contains **errors**.
+Data can follow many models (for example, linear regression of $y$ on $x$), but real data always contain error. Fisher proposed several desiderata for estimators:
 
-**Fisher introduced:**
-
-- **Criterion of Consistency:** Estimates should converge to true parameters as sample size increases.
-- **Criterion of Efficiency:** Choose statistics that minimize error.
-- **Criterion of Sufficiency:** Statistics should summarize all relevant information in the sample.
+- **Consistency:** estimates converge to the true parameter as $n\to\infty$.
+- **Efficiency:** choose estimators that minimize variance (error).
+- **Sufficiency:** a statistic should capture all information about the parameter present in the sample.
 
 ---
 
@@ -17,102 +15,103 @@ Data can be distributed in various ways, e.g., **linear regression** ((x) vs (y)
 
 ### Mean Error (ME)
 
-The **Mean Error** measures the average difference between predicted ((\hat{y}\_i)) and actual ((y_i)) values:
+The Mean Error measures the average signed difference between predicted values $\hat{y}_i$ and actual values $y_i$:
 
 $$
-\text{ME} = \frac{1}{n} \sum_{i=1}^{n} (\hat{y}_i - y_i)
+\mathrm{ME} = \frac{1}{n}\sum_{i=1}^n (\hat{y}_i - y_i).
 $$
 
-- (n) = number of data points
-- (\hat{y}\_i) = predicted value for the (i)-th data point
-- (y_i) = actual value
+- $n$: number of observations
+- $\hat{y}_i$: predicted value for observation $i$
+- $y_i$: actual value for observation $i$
 
-> **Note:** ME can be positive or negative; it shows bias in predictions.
+Note: ME indicates bias (can be positive or negative).
 
 ### Mean Squared Error (MSE)
 
-The **Mean Squared Error** measures the average squared difference:
+The Mean Squared Error measures average squared error:
 
 $$
-\text{MSE} = \frac{1}{n} \sum_{i=1}^{n} (\hat{y}_i - y_i)^2
+\mathrm{MSE} = \frac{1}{n}\sum_{i=1}^n (\hat{y}_i - y_i)^2.
 $$
 
-- Penalizes large deviations more than small ones.
-- Useful to assess overall accuracy of predictions.
+MSE penalizes large deviations more than small ones and is a common accuracy metric.
 
 **Comparison:**
 
-| Metric | Formula                                 | Interpretation                                    |
-| ------ | --------------------------------------- | ------------------------------------------------- |
-| ME     |   `(1/n) Σ (ŷᵢ - yᵢ)`  | Average error; shows bias                         |
-| MSE    | $$(\frac{1}{n} \sum (\hat{y}\_i - y_i)^2)  (1/n) sum (y_hat_i - y_i)^2$$| Average squared error; penalizes large deviations |
+| Metric | Formula | Interpretation |
+|---|---:|---|
+| ME  | $\dfrac{1}{n}\sum(\hat{y}_i - y_i)$ | Average signed error (bias) |
+| MSE | $\dfrac{1}{n}\sum(\hat{y}_i - y_i)^2$ | Average squared error (penalizes large deviations) |
 
 ---
 
 ## 3. Bivariate Normal Distribution
 
-For a bivariate normal distribution:
+For a bivariate normal vector $(\theta_1,\theta_2)$ with means $\bar{\theta}$, standard deviations $\sigma_1,\sigma_2$ and correlation $r$, the joint density is
 
 $$
-df \propto \frac{1}{2\pi\sigma_1\sigma_2\sqrt{1-r^2}} \exp\Bigg\{-\frac{1}{1-r^2} \Big[ \frac{(\theta_1-\bar{\theta})^2}{2\sigma_1^2} - \frac{2r (\theta_1-\bar{\theta})(\theta_2-\bar{\theta})}{2\sigma_1\sigma_2} + \frac{(\theta_2-\bar{\theta})^2}{2\sigma_2^2} \Big] \Bigg\} d\theta_1 d\theta_2
+f(\theta_1,\theta_2) = \frac{1}{2\pi\sigma_1\sigma_2\sqrt{1-r^2}}\exp\left\{-\frac{1}{2(1-r^2)}\left[\frac{(\theta_1-\bar{\theta})^2}{\sigma_1^2} - \frac{2r(\theta_1-\bar{\theta})(\theta_2-\bar{\theta})}{\sigma_1\sigma_2} + \frac{(\theta_2-\bar{\theta})^2}{\sigma_2^2}\right]\right\}.
 $$
 
-### Marginal Distribution of (\theta_1)
+The marginal distribution of $\theta_1$ is normal:
 
 $$
-df = \frac{1}{\sigma_1\sqrt{2\pi}} \exp\Big[-\frac{(\theta_1-\bar{\theta})^2}{2\sigma_1^2}\Big] , d\theta_1
+f(\theta_1) = \frac{1}{\sigma_1\sqrt{2\pi}}\exp\left(-\frac{(\theta_1-\bar{\theta})^2}{2\sigma_1^2}\right).
 $$
 
-### Conditional Distribution of (\theta_2) given (\theta_1)
+The conditional distribution of $\theta_2$ given $\theta_1$ is
 
 $$
-df = \frac{1}{\sigma_2\sqrt{2\pi}\sqrt{1-r^2}} \exp\Bigg[-\frac{1}{2(1-r^2)}\Big(\frac{r(\theta_1-\bar{\theta})}{\sigma_1} - \frac{\theta_2-\bar{\theta}}{\sigma_2}\Big)^2\Bigg] d\theta_2
+\Theta_2\mid\Theta_1=\theta_1 \sim \mathcal{N}\left(\bar{\theta} + r\frac{\sigma_2}{\sigma_1}(\theta_1-\bar{\theta}),\; (1-r^2)\sigma_2^2\right).
 $$
 
-**Independence Condition:** If the conditional distribution of (\theta_2) does not depend on (\theta_1):
-
-$$
-r \sigma_2 = \sigma_1
-$$
-
-> Conclusion: $\sigma_1 < \sigma_2$, and the efficiency of $\theta_2$ is measured by $r^2$ (correlation with $\theta_1$).
+Independence occurs when $r=0$ (zero correlation). The factor $r^2$ measures the proportion of variance in one variable explained by the other.
 
 ---
 
-## 4.Probability and Maximum Likelihood
+## 4. Probability and Maximum Likelihood
 
-For a sample of (n) observations with (x) successes and (y) failures:
+For a sample of $n$ Bernoulli trials with $x$ successes and $y$ failures, the likelihood is
+$x+y=n$
+
+$$
+L(p) = \binom{n}{x} p^x (1-p)^{n-x}.
+$$
+
+or
 
 $$
 P(\text{sample}) = \frac{n!}{x! y!} p^x (1-p)^y
 $$
 
-- **Maximum Likelihood Estimate (MLE):**
+The maximum likelihood estimator (MLE) for $p$ is
 
 $$
-\hat{p} = \frac{x}{n}
+\hat{p} = \frac{x}{n}.
 $$
 
-- Prior probability before observing data: (dp)
-- Posterior probability (after observing data):
+With a flat prior, the posterior (up to normalization) is
 
 $$
-dP(p) \propto p^x (1-p)^y , dp
+\pi(p\mid\text{data}) \propto p^x(1-p)^{n-x}.
 $$
 
-### Example: Transform (p) to (\sin \theta)
+### Reparameterization example
+
+Let $\sin\theta = 2p-1$ (so $p=(1+\sin\theta)/2$). Then
 
 $$
-\sin \theta = 2p-1 \implies P(\text{sample}) = \frac{n!}{2^n x! y!} (1+\sin \theta)^x (1-\sin \theta)^y
+L(\theta) = \binom{n}{x}\left(\frac{1+\sin\theta}{2}\right)^x\left(\frac{1-\sin\theta}{2}\right)^{n-x}
 $$
 
-- Log-likelihood:
+and the log-likelihood is
 
 $$
-\ell(\theta) = x \log(1+\sin \theta) + y \log(1-\sin \theta) - n \log 2
+\ell(\theta)=x\log(1+\sin\theta)+(n-x)\log(1-\sin\theta)-n\log 2.
 $$
 
-- Differentiate w.r.t (\theta):
+Differentiating gives the usual score equation; 
 
 $$
 \frac{x \cos \theta}{1 + \sin \theta} - \frac{y \cos \theta}{1 - \sin \theta} = 0
@@ -124,11 +123,13 @@ $$
 df = \frac{\cos \theta}{2} d\theta
 $$
 
-- **Bayesian view:** Likelihood (\propto p^x (1-p)^y), maximum at (p = x/n)
+- **Bayesian view:** Likelihood 
+$$ p^x \propto  (1-p)^y $$ maximum at (p = x/n)
 - Standard deviation:
+solving yields the same MLE $p=x/n$. For large $n$, the sampling standard deviation of $\hat p$ is
 
 $$
-\sigma = \sqrt{\frac{p(1-p)}{n}}
+\sigma_{\hat p}=\sqrt{\frac{p(1-p)}{n}}.
 $$
 
-> Fisher worked on both **continuous** and **discrete** distributions, laying the foundation of modern statistics.
+> Fisher's work on both **discrete** and **continuous** models helped establish modern estimation theory.

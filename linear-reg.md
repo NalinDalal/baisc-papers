@@ -1,4 +1,4 @@
-# linear regression
+# Linear Regression
 
 read the 1st paper , well here is summary of what i read, understood and learnt
 
@@ -110,7 +110,7 @@ So every modern regression equation(even ML linear regression) descends conceptu
 
 ---
 
-## 🔬 6. The Appendix (by J.D. Hamilton Dickson)
+##  6. The Appendix (by J.D. Hamilton Dickson)
 
 This part extends Galton’s intuition into **geometry**:
 

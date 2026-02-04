@@ -1,152 +1,81 @@
 # Generalized Linear Models (GLMs)
 
-alright so we've been through linear regression, statistics, decision trees, and now we're diving into andrew ng's ml notes. we already covered linear regression, LMS method, probabilistic interpretation, and logistic regression. now let's talk about how all of this fits into a bigger picture - **Generalized Linear Models**.
+This note summarizes how linear regression, logistic regression, and their cousins fit into the unified framework of Generalized Linear Models (GLMs).
 
-## the setup - what we had before
+## Setup — quick recap
 
-in regression problems, we had $y|x; \theta \sim N(\mu, \sigma^2)$
+- Regression: $y\mid x;\theta\sim\mathcal{N}(\mu,\sigma^2)$.
+- Binary classification: $y\mid x;\theta\sim\text{Bernoulli}(\phi)$.
 
-in classification, we had $y|x; \theta \sim \text{Bernoulli}(\phi)$
+In both cases the mean/parameter ($\mu$ or $\phi$) is a function of $x$ and $\theta$.
 
-where $\mu$ and $\phi$ were functions of $x$ and $\theta$
+## Exponential family
 
-## the big reveal - exponential family
+A distribution belongs to the exponential family if it can be written as
+$$
+p(y;\eta)=b(y)\exp\big(\eta^T T(y)-a(\eta)\big),
+$$
+where $\eta$ is the natural (canonical) parameter, $T(y)$ is the sufficient statistic, $a(\eta)$ is the log-partition function, and $b(y)$ is the base measure.
 
-turns out both of these are special cases of something called the **exponential family**.
+Examples:
 
-a distribution is in the exponential family if we can write it like:
-$$p(y; \eta) = b(y) \exp(\eta^T T(y) - a(\eta))$$
+- Bernoulli: $p(y;\phi)=\phi^y(1-\phi)^{1-y}=\exp\big(\eta y-a(\eta)\big)$ with $\eta=\log(\phi/(1-\phi))$, $a(\eta)=\log(1+e^{\eta})$ and $\phi=\sigma(\eta)=1/(1+e^{-\eta})$.
+- Gaussian ($\sigma^2=1$): $p(y;\mu)=\frac{1}{\sqrt{2\pi}}e^{-y^2/2}\exp(\mu y-\mu^2/2)$ with $\eta=\mu$, $a(\eta)=\eta^2/2$, $T(y)=y$.
 
-where:
+Many other distributions belong to the family (multinomial, Poisson, Gamma, etc.).
 
-- $\eta$ = **natural parameter** (also called canonical parameter)
-- $T(y)$ = **sufficient statistic** (usually just $T(y) = y$)
-- $a(\eta)$ = **log partition function** (basically a normalization constant)
-- $b(y)$ = base measure
+## The GLM recipe (three assumptions)
 
-### example 1: bernoulli is exponential family
+1. The conditional distribution $y\mid x$ is from the exponential family.
+2. We model the conditional mean: $h(x)=\mathbb{E}[y\mid x]$.
+3. The natural parameter is linear in the inputs: $\eta=\theta^T x$ (or $\eta_i=\theta_i^T x$ for vector-valued $\eta$).
 
-let's take the bernoulli distribution $p(y; \phi) = \phi^y(1-\phi)^{1-y}$
+These assumptions give a simple mapping from inputs $x$ to the expected response via the canonical response function $g(\eta)=\mathbb{E}[y\mid\eta]$.
 
-we can rewrite this as:
-$$p(y; \phi) = \exp\left(\log\left(\frac{\phi}{1-\phi}\right) y + \log(1-\phi)\right)$$
+## Recovering familiar models
 
-so we get:
+Linear regression (OLS): assume Gaussian noise. The canonical link is identity, so
+$$
+h_\theta(x)=\mathbb{E}[y\mid x]=\eta=\theta^T x.
+$$
 
-- natural parameter: $\eta = \log\left(\frac{\phi}{1-\phi}\right)$ (this is the log-odds!)
-- solving for $\phi$: $\phi = \frac{1}{1+e^{-\eta}}$
+Logistic regression: assume Bernoulli outcomes. The canonical response is the sigmoid,
+$$
+h_\theta(x)=\mathbb{E}[y\mid x]=\sigma(\eta)=\frac{1}{1+e^{-\eta}}=\frac{1}{1+e^{-\theta^T x}}.
+$$
 
-**wait that's the sigmoid function!** this isn't random - it comes directly from the exponential family structure.
+Softmax / multinomial (multiclass): for $k$ classes with parameters $\theta_1,\dots,\theta_k$,
+$$
+p(y=i\mid x)=\frac{e^{\theta_i^T x}}{\sum_{j=1}^k e^{\theta_j^T x}},
+$$
+which generalizes the sigmoid to multiple classes.
 
-- $T(y) = y$
-- $a(\eta) = \log(1 + e^\eta)$
-- $b(y) = 1$
+Loss (negative log-likelihood) for softmax:
+$$
+\ell(\theta)=-\sum_{i=1}^n\log\frac{e^{\theta_{y^{(i)}}^T x^{(i)}}}{\sum_{j=1}^k e^{\theta_j^T x^{(i)}}}.
+$$
+Gradient for class parameter $\theta_i$:
+$$
+\frac{\partial\ell}{\partial\theta_i}=\sum_{t=1}^n\big(\mathbb{1}\{y^{(t)}=i\}-\phi_i^{(t)}\big)x^{(t)},
+$$
+where $\phi_i^{(t)}=\frac{e^{\theta_i^T x^{(t)}}}{\sum_j e^{\theta_j^T x^{(t)}}}$.
 
-### example 2: gaussian is exponential family
+## Unified view — quick table
 
-for $N(\mu, 1)$ (setting $\sigma^2 = 1$ for simplicity):
+| Problem | Distribution | Response $g(\eta)$ | Algorithm |
+|---|---|---|---|
+| Continuous prediction | Gaussian | $g(\eta)=\eta$ | Linear regression |
+| Binary classification | Bernoulli | $g(\eta)=\sigma(\eta)$ | Logistic regression |
+| Multi-class | Multinomial | $g(\eta)=\text{softmax}(\eta)$ | Softmax regression |
+| Count data | Poisson | $g(\eta)=e^{\eta}$ | Poisson regression |
 
-$$p(y; \mu) = \frac{1}{\sqrt{2\pi}} \exp\left(-\frac{1}{2}y^2\right) \cdot \exp\left(\mu y - \frac{1}{2}\mu^2\right)$$
+## Key terminology
 
-so:
+- Canonical response function $g(\eta)$: maps natural parameter to expected value.
+- Canonical link function: $g^{-1}$, maps mean back to the natural parameter.
 
-- natural parameter: $\eta = \mu$
-- $T(y) = y$
-- $a(\eta) = \eta^2/2$
-- $b(y) = \frac{1}{\sqrt{2\pi}} \exp(-y^2/2)$
+For logistic regression the canonical response is the sigmoid and the link is the logit.
 
-other members include: multinomial, poisson, gamma, exponential, beta, dirichlet, and more
+## Why this matters
 
-## the GLM recipe - three assumptions
-
-to build a GLM for a problem, we make three key assumptions:
-
-**1. exponential family distribution**
-$$y | x; \theta \sim \text{ExponentialFamily}(\eta)$$
-
-**2. predict expected value**
-we want $h(x) = E[y|x]$
-
-(this is why in logistic regression we had $h_\theta(x) = p(y=1|x;\theta) = E[y|x;\theta]$)
-
-**3. linear natural parameter**
-$\eta = \theta^T x$ (or $\eta_i = \theta_i^T x$ if $\eta$ is vector-valued)
-
-this third assumption might seem arbitrary but it's really a design choice that makes everything work nicely
-
-## deriving linear regression from GLM
-
-let's see how ordinary least squares emerges from these assumptions:
-
-1. we model $y|x$ as gaussian $N(\mu, \sigma^2)$ where $\mu$ depends on $x$
-2. from our exponential family formulation, we know $\mu = \eta$
-3. from assumption 3, $\eta = \theta^T x$
-
-putting it together:
-$$h_\theta(x) = E[y|x;\theta] = \mu = \eta = \theta^T x$$
-
-boom - linear regression falls out naturally!
-
-## deriving logistic regression from GLM
-
-now for binary classification where $y \in \{0,1\}$:
-
-1. we choose bernoulli distribution to model $y|x$
-2. from our exponential family formulation, $\phi = \frac{1}{1+e^{-\eta}}$
-3. since $E[y|x;\theta] = \phi$ for bernoulli, we get:
-
-$$h_\theta(x) = E[y|x;\theta] = \phi = \frac{1}{1+e^{-\eta}} = \frac{1}{1+e^{-\theta^T x}}$$
-
-**the sigmoid function emerges naturally** - it's not arbitrary! it's the **canonical response function** for the bernoulli distribution.
-
-## softmax regression - multiclass case
-
-for $k$ classes where $y \in \{1, 2, ..., k\}$, we use the multinomial distribution.
-
-we have parameters $\theta_1, ..., \theta_k$ where each $\theta_i \in \mathbb{R}^d$
-
-the predicted probability for class $i$ is:
-$$p(y = i | x; \theta) = \frac{\exp(\theta_i^T x)}{\sum_{j=1}^k \exp(\theta_j^T x)}$$
-
-this is the **softmax function** - it generalizes sigmoid to multiple classes!
-
-### loss function
-
-$$\ell(\theta) = \sum_{i=1}^{n} - \log\left(\frac{\exp(\theta_{y^{(i)}}^T x^{(i)})}{\sum_{j=1}^k \exp(\theta_j^T x^{(i)})}\right)$$
-
-### gradient
-
-$$\frac{\partial \ell(\theta)}{\partial \theta_i} = \sum_{j=1}^{n} \left(\mathbb{1}\{y^{(j)} = i\} - \phi_i^{(j)}\right) x^{(j)}$$
-
-where $\phi_i^{(j)} = \frac{\exp(\theta_i^T x^{(j)})}{\sum_k \exp(\theta_k^T x^{(j)})}$ is the predicted probability
-
-## the beautiful unity
-
-| problem               | distribution | response function $g(\eta)$       | algorithm           |
-| --------------------- | ------------ | --------------------------------- | ------------------- |
-| continuous prediction | gaussian     | $g(\eta) = \eta$                  | linear regression   |
-| binary classification | bernoulli    | $g(\eta) = \frac{1}{1+e^{-\eta}}$ | logistic regression |
-| multi-class           | multinomial  | $g(\eta) = \text{softmax}(\eta)$  | softmax regression  |
-| count data            | poisson      | $g(\eta) = e^\eta$                | poisson regression  |
-
-### key terminology
-
-- **canonical response function** $g(\eta)$: maps natural parameter to expected value
-- **canonical link function** $g^{-1}$: the inverse mapping
-
-for logistic regression:
-
-- response function = sigmoid
-- link function = logit (log-odds)
-
-## why this matters
-
-what seemed like arbitrary choices (sigmoid function, linear predictions) are actually principled consequences of:
-
-1. choosing appropriate probability distributions for our data
-2. working within the exponential family framework
-3. making the natural parameter linear in our inputs
-
-this unified view gives us a systematic recipe: pick an exponential family distribution that matches your data type, apply the GLM framework, and derive your learning algorithm!
-
-the similar-looking update rules across different algorithms (remember how logistic regression and linear regression had identical-looking gradient updates?) aren't coincidence - they're consequences of this deeper mathematical structure.
+Choices like the sigmoid or linear predictor are not arbitrary: they follow from (i) selecting a distribution suitable for the data type, (ii) using the exponential family structure, and (iii) modeling the natural parameter as a linear function of inputs. This gives a systematic recipe for building models and explains the similarity of update rules across different problems.
