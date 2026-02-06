@@ -2,7 +2,7 @@
 
 alright so we've built these fancy neural networks, but here's the thing - just because a model fits the training data well doesn't mean it'll work on new data. this is where **generalization** comes in.
 
-## the core problem
+## Core Problem
 
 we typically learn a model by minimizing **training loss**:
 $$J(\theta) = \frac{1}{n}\sum_{i=1}^n (y^{(i)} - h_\theta(x^{(i)}))^2$$
@@ -12,36 +12,36 @@ $$L(\theta) = E_{(x,y)\sim D}[(y - h_\theta(x))^2]$$
 
 where $D$ is the test distribution.
 
-**the problem:** even if training error is small, test error might be huge! this is called **overfitting**.
+**Problem:** even if training error is small, test error might be huge! this is called **OverFitting**.
 
-**underfitting:** when training error is large (model too simple)
-**overfitting:** when training error is small but test error is large (model too complex)
+**UnderFitting:** when training error is large (model too simple)
+**OverFitting:** when training error is small but test error is large (model too complex)
 
-## bias-variance tradeoff
+## Bias-Variance Tradeoff
 
 ### the running example
 
 imagine we have data where $y^{(i)} = h^*(x^{(i)}) + \xi^{(i)}$ where $h^*$ is some quadratic function and $\xi \sim N(0, \sigma^2)$ is noise.
 
-**fitting a linear model:**
+**Fitting a linear model:**
 
 - even with infinite data, a linear model can't capture the quadratic relationship
 - this is **large bias** - the model family fundamentally can't represent the true function
 - leads to **underfitting**
 
-**fitting a 5th-degree polynomial:**
+**Fitting a 5th-degree polynomial:**
 
 - with small data, it fits spurious patterns from the noise
 - different training sets give wildly different models
 - this is **large variance** - the model is too sensitive to the specific training data
 - leads to **overfitting**
 
-**fitting a quadratic model:**
+**Fitting a Quadratic Model:**
 
 - just right! matches the true function's complexity
 - achieves the best bias-variance tradeoff
 
-### mathematical decomposition (optional but cool)
+### Mathematical Decomposition (optional but cool)
 
 for regression, suppose:
 
@@ -63,7 +63,7 @@ where $h_{\text{avg}}(x) = E_S[h_S(x)]$ is the "average model" over all datasets
 - $(h^*(x) - h_{\text{avg}}(x))^2$ = **bias²** (model family can't capture true function)
 - $\text{var}(h_S(x))$ = **variance** (sensitivity to specific training data)
 
-### the tradeoff
+### Tradeoff
 
 typically there's a tradeoff:
 
@@ -84,11 +84,11 @@ Error
 - **complex models:** low bias, high variance
 - **sweet spot:** balanced tradeoff
 
-## the double descent phenomenon
+## Double Descent phenomenon
 
 BUT WAIT - recent research shows the story is more complicated!
 
-### model-wise double descent
+### Model-wise Double Descent
 
 as we increase model complexity (# parameters):
 
@@ -114,7 +114,7 @@ Test Error
 
 **the descent:** with MORE parameters, test error can actually improve!
 
-### sample-wise double descent
+### Sample-wise Double Descent
 
 even weirder - sometimes MORE training data can temporarily HURT performance!
 
@@ -134,11 +134,11 @@ the culprit is **implicit regularization** from the optimizer. even without expl
 
 **the catch:** this peak at $n \approx d$ suggests our algorithms are sub-optimal there. with proper regularization (next section!), we can smooth out this peak.
 
-## regularization
+## Regularization
 
-**regularization** = adding constraints to prevent overfitting
+**Regularization** = adding constraints to prevent overfitting
 
-### the basic idea
+### Basic Idea
 
 instead of minimizing $J(\theta)$, minimize:
 $$J_\lambda(\theta) = J(\theta) + \lambda R(\theta)$$
@@ -179,7 +179,7 @@ note: $\|\theta\|_0$ (# non-zeros) is what we really want, but it's not differen
 - early stopping
 - and many more...
 
-### implicit regularization
+### Implicit Regularization
 
 here's something mind-blowing: **the optimizer itself regularizes!**
 
@@ -196,11 +196,11 @@ even without explicit $R(\theta)$, gradient descent has preferences:
 
 **practical insight:** tuning your optimizer (learning rate, batch size, momentum) isn't just about training speed - it affects generalization!
 
-## model selection
+## Model Selection
 
 okay so we have this regularization parameter $\lambda$. or maybe we're choosing between different model architectures. how do we pick?
 
-### hold-out cross validation
+### Hold-Out Cross Validation
 
 simplest approach:
 
@@ -212,7 +212,7 @@ simplest approach:
 **pros:** simple, fast
 **cons:** "wastes" 30% of data
 
-### k-fold cross validation
+### K-Fold Cross Validation
 
 better when data is scarce:
 
@@ -228,14 +228,14 @@ better when data is scarce:
 **pros:** uses all data, more reliable estimates
 **cons:** $k$ times more expensive
 
-### leave-one-out cross validation
+### Leave-One-Out Cross Validation
 
 extreme case: $k = n$ (each fold is one example)
 
 - most expensive
 - most reliable when data is very scarce
 
-## bayesian statistics and regularization
+## Bayesian Statistics and Regularization
 
 quick detour - there's a bayesian interpretation of regularization!
 
@@ -246,7 +246,7 @@ quick detour - there's a bayesian interpretation of regularization!
 given training data $S$, the posterior is:
 $$p(\theta|S) = \frac{p(S|\theta)p(\theta)}{p(S)}$$
 
-### MAP estimation
+### MAP Estimation
 
 instead of maximum likelihood:
 $$\theta_{MLE} = \arg\max_\theta \prod_{i=1}^n p(y^{(i)}|x^{(i)}, \theta)$$
@@ -270,7 +270,7 @@ this is exactly $\ell_2$ regularization! the prior $p(\theta)$ acts as regulariz
 3. add regularization (weight decay, dropout, etc.)
 4. use cross-validation to tune hyperparameters ($\lambda$, architecture, etc.)
 5. train final model on all data
-6. pray your test error is good 😅
+6. pray your test error is good 
 
 **key insights:**
 

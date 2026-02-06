@@ -68,6 +68,8 @@ where $\phi_i^{(t)}=\frac{e^{\theta_i^T x^{(t)}}}{\sum_j e^{\theta_j^T x^{(t)}}}
 | Binary classification | Bernoulli | $g(\eta)=\sigma(\eta)$ | Logistic regression |
 | Multi-class | Multinomial | $g(\eta)=\text{softmax}(\eta)$ | Softmax regression |
 | Count data | Poisson | $g(\eta)=e^{\eta}$ | Poisson regression |
+| Prediction / Loss |
+
 
 ## Key terminology
 
@@ -78,4 +80,12 @@ For logistic regression the canonical response is the sigmoid and the link is th
 
 ## Why this matters
 
-Choices like the sigmoid or linear predictor are not arbitrary: they follow from (i) selecting a distribution suitable for the data type, (ii) using the exponential family structure, and (iii) modeling the natural parameter as a linear function of inputs. This gives a systematic recipe for building models and explains the similarity of update rules across different problems.
+Choices like the sigmoid or linear predictor are not arbitrary: they follow from:
+
+<ol type="I">
+<li>selecting a distribution suitable for the data type</li>
+<li>using the exponential family structure</li>
+<li>modeling the natural parameter as a linear function of inputs</li>
+</ol>
+
+This gives a systematic recipe for building models and explains the similarity of update rules across different problems.

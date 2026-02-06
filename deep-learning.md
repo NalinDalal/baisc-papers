@@ -11,11 +11,11 @@ both are **linear in the parameters** $\theta$. but what if we want something mo
 
 enter: **neural networks**
 
-## supervised learning with non-linear models
+## Supervised Learning with non-linear models
 
 we still have our training set $\{(x^{(i)}, y^{(i)})\}_{i=1}^n$, but now our hypothesis $h_\theta(x)$ can be some crazy non-linear function.
 
-### for regression problems
+### Regression
 
 where $y^{(i)} \in \mathbb{R}$, we still use mean squared error:
 
@@ -24,7 +24,7 @@ $$J^{(i)}(\theta) = \frac{1}{2}(h_\theta(x^{(i)}) - y^{(i)})^2$$
 total cost:
 $$J(\theta) = \frac{1}{n}\sum_{i=1}^n J^{(i)}(\theta)$$
 
-### for binary classification
+### Binary Classification
 
 where $y \in \{0,1\}$, we use a model $\bar{h}_\theta: \mathbb{R}^d \to \mathbb{R}$ that outputs a **logit**.
 
@@ -34,7 +34,7 @@ $$h_\theta(x) = g(\bar{h}_\theta(x)) = \frac{1}{1 + e^{-\bar{h}_\theta(x)}}$$
 and use logistic loss:
 $$J^{(i)}(\theta) = -\log p(y^{(i)} | x^{(i)}; \theta) = \ell_{\text{logistic}}(\bar{h}_\theta(x^{(i)}), y^{(i)})$$
 
-### for multi-class classification
+### Multi-Class Classification
 
 where $y \in \{1, 2, ..., k\}$, our model $\bar{h}_\theta: \mathbb{R}^d \to \mathbb{R}^k$ outputs **logits** for each class.
 
@@ -44,14 +44,14 @@ $$p(y = j | x; \theta) = \frac{\exp(\bar{h}_\theta(x)_j)}{\sum_{s=1}^k \exp(\bar
 use cross-entropy loss:
 $$J^{(i)}(\theta) = \ell_{ce}(\bar{h}_\theta(x^{(i)}), y^{(i)})$$
 
-## optimizers - SGD and variants
+## Optimizers - `SGD and variants`
 
 we optimize using gradient descent (GD) or stochastic gradient descent (SGD):
 
 **gradient descent:**
 $$\theta := \theta - \alpha\nabla_\theta J(\theta)$$
 
-**stochastic gradient descent (SGD):**
+**Stochastic Gradient Descent (SGD):**
 
 ```
 for i = 1 to n_iter:
@@ -69,15 +69,15 @@ for i = 1 to n_iter:
 
 mini-batch is usually fastest because we can parallelize on GPUs!
 
-## neural networks - building blocks
+## Neural Networks - Building Blocks
 
-### a single neuron
+### Single Neuron
 
 let's start simple. for the housing price prediction problem, if we want to prevent negative prices, we can use:
 
 $$\bar{h}_\theta(x) = \max(wx + b, 0)$$
 
-where $\theta = (w, b)$ and $\max(t, 0)$ is called **ReLU** (rectified linear unit).
+where $\theta = (w, b)$ and $\max(t, 0)$ is called **ReLU** (Rectified Linear Unit).
 
 for multi-dimensional input $x \in \mathbb{R}^d$:
 $$\bar{h}_\theta(x) = \text{ReLU}(w^T x + b)$$
@@ -90,7 +90,7 @@ where $w \in \mathbb{R}^d$, $b \in \mathbb{R}$
 - $w$ = weight vector
 - this is a 1-layer network
 
-### stacking neurons
+### Stacking Neurons
 
 now let's get fancy. say we have features: size, bedrooms, zip code, wealth.
 
@@ -110,7 +110,7 @@ $$\bar{h}_\theta(x) = \theta_9 a_1 + \theta_{10} a_2 + \theta_{11} a_3 + \theta_
 
 but this requires domain knowledge. can we be more general?
 
-### two-layer fully-connected neural network
+### 2-layer Fully-Connected Neural Network
 
 let's make each hidden unit depend on ALL inputs:
 
@@ -123,7 +123,7 @@ $$\bar{h}_\theta(x) = \theta_9 a_1 + \theta_{10} a_2 + \theta_{11} a_3 + \theta_
 
 this is a **fully-connected neural network** because all $a_i$'s depend on all $x_i$'s.
 
-### vectorization - crucial for efficiency
+### Vectorization - crucial for efficiency
 
 instead of for loops, we use matrix operations!
 
@@ -139,7 +139,7 @@ where $W^{[2]} \in \mathbb{R}^{1 \times m}$ and $b^{[2]} \in \mathbb{R}$
 
 **why vectorization matters:** GPUs can do matrix operations in parallel, making this MUCH faster than for loops!
 
-### multi-layer neural networks
+### Multi-layer Neural Networks
 
 for an $r$-layer network:
 $$a^{[1]} = \text{ReLU}(W^{[1]} x + b^{[1]})$$
@@ -155,23 +155,23 @@ $$\bar{h}_\theta(x) = W^{[r]} a^{[r-1]} + b^{[r]}$$
 
 note: typically no ReLU on the last layer so we can output negative numbers if needed
 
-### other activation functions
+### Other Activation Functions
 
 instead of ReLU, we can use:
 
-**sigmoid:**
+**Sigmoid:**
 $$\sigma(z) = \frac{1}{1 + e^{-z}}$$
 
 **tanh:**
 $$\sigma(z) = \frac{e^z - e^{-z}}{e^z + e^{-z}}$$
 
-**leaky ReLU:**
+**Leaky ReLU:**
 $$\sigma(z) = \max\{z, \gamma z\}, \quad \gamma \in (0,1)$$
 
 **GELU** (used in GPT, BERT):
 $$\sigma(z) = \frac{z}{2}\left[1 + \text{erf}\left(\frac{z}{\sqrt{2}}\right)\right]$$
 
-**softplus:**
+**SoftPlus:**
 $$\sigma(z) = \frac{1}{\beta}\log(1 + \exp(\beta z)), \quad \beta > 0$$
 
 **why not identity $\sigma(z) = z$?**
@@ -181,7 +181,7 @@ $$\bar{h}_\theta(x) = W^{[2]} a^{[1]} = W^{[2]} W^{[1]} x = \tilde{W} x$$
 
 it collapses to just linear regression! we need non-linearity to capture complex patterns.
 
-## connection to kernel methods
+## Connection to kernel methods
 
 remember feature maps from kernel methods? we can view neural networks similarly:
 
