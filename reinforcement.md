@@ -1,160 +1,109 @@
 # Reinforcement Learning
 
-Now we’re in a world where the model learns by **doing**. No labeled data, just an agent interacting with an environment, trying to maximize a reward.
+Reinforcement learning (RL) studies agents that learn by interacting with an environment to maximize cumulative reward. There are no labeled training pairs — the agent discovers good behavior through trial and error.
 
-## The Core Idea
+Now we’re in a world where the model learns by **doing**.
 
-An **agent** takes **actions** in an **environment**, observes **states** and **rewards**, and learns a **policy** to maximize cumulative reward over time.
+## Core idea
 
-**Key Components**:
+An **agent** takes **actions** in an environment, observes states and rewards, and tries to learn a policy that maximizes expected cumulative return.
 
-- **State ($s$)**: Description of the environment (e.g., position in a game).
-- **Action ($a$)**: What the agent does (e.g., move left).
-- **Reward ($r$)**: Feedback signal (e.g., +1 for scoring, -1 for crashing).
-- **Policy ($\pi$)**: Strategy mapping states to actions, $\pi(s) \to a$ or $\pi(a|s)$ for probabilistic policies.
-- **Value Function**: Expected cumulative reward starting from state $s$ (or state-action pair).
+Key concepts:
 
-**Goal**: Find optimal policy $\pi^*$ that maximizes expected cumulative reward:
+- State ($s$): environment description (e.g., agent position in game).
+- Action ($a$): what the agent does (e.g., move left).
+- Reward ($r$): scalar feedback (e.g., +1 for success, -1 for failure).
+- Policy ($\pi$): maps states to actions; can be deterministic $\pi(s)=a$ or stochastic $\pi(a|s)$.
+- Value function: expected cumulative reward from a state (or state-action pair).
 
+Objective (expected discounted return):
 $$
-J(\pi) = E\left[ \sum_{t=0}^\infty \gamma^t r_t \right]
+J(\pi)=\mathbb{E}\left[\sum_{t=0}^\infty\gamma^t r_t\right],
 $$
+with discount factor $\gamma\in[0,1)$.
 
-where $\gamma \in [0,1)$ is the discount factor (future rewards matter less).
+## Formal setup: MDP
 
-## The Setup
+**Markov Decision Process (MDP)**: tuple $(\mathcal{S},\mathcal{A},p,r,\gamma)$ with states $\mathcal{S}$, actions $\mathcal{A}$, transition kernel $p(s'\mid s,a)$ and reward function $r(s,a)$.
 
-**Markov Decision Process (MDP)**:
+Two broad paradigms:
 
-- States $S$, actions $A$, transition probabilities $p(s_{t+1} | s_t, a_t)$, reward function $r(s_t, a_t)$.
-- Agent’s job: Learn $\pi^*$ given interactions with the MDP.
+- Model-based RL: learn a model $p(s'\mid s,a)$ and plan with it.
+- Model-free RL: learn policy/value directly from experience.
 
-**Types of RL**:
+## Key Algorithm families
 
-- **Model-based**: Learn the transition model $p(s_{t+1} | s_t, a_t)$ and plan.
-- **Model-free**: Learn directly from experience without modeling the environment.
+### 1. Value-Based Methods (Q-Learning)
 
-## Key Algorithms
+Idea: learn an action-value function $Q(s,a)$ and act greedily.
 
-### 1. Value-Based Methods (e.g., Q-Learning)
-
-**Idea**: Learn the value of actions in states, then pick the best action.
-
-**Q-Function**: Expected cumulative reward for taking action $a$ in state $s$ and following policy $\pi$:
-
+Action-value under policy $\pi$:
 $$
-Q^\pi(s, a) = E\left[ r_t + \gamma r_{t+1} + \gamma^2 r_{t+2} + \dots | s_t = s, a_t = a \right]
+Q^\pi(s,a)=\mathbb{E}\left[\sum_{k=0}^\infty\gamma^k r_{t+k}\mid s_t=s,a_t=a\right].
 $$
 
 **Q-Learning (off-policy)**:
-
-- Update rule:
-  $$
-  Q(s, a) \leftarrow Q(s, a) + \alpha \left[ r + \gamma \max_{a'} Q(s', a') - Q(s, a) \right]
-  $$
-  where $\alpha$ is the learning rate, $s'$ is the next state.
-- Policy: $\pi(s) = \arg\max_a Q(s, a)$ (greedy).
-
-**Pros**:
-
-- Simple, works well for small, discrete state-action spaces.
-- Off-policy: Learns even if exploring randomly.
-
-**Cons**:
-
-- Struggles with large/continuous spaces.
-- Requires exploration (e.g., $\epsilon$-greedy).
-
-**Deep Q-Learning (DQN)**:
-
-- Use a neural net to approximate $Q(s, a)$.
-- Stabilize with experience replay and target networks.
-
-### 2. Policy-Based Methods (e.g., REINFORCE)
-
-**Idea**: Directly learn the policy $\pi(a|s; \theta)$ (e.g., a neural net with parameters $\theta$).
-
-**Objective**: Maximize expected reward:
-
 $$
-J(\theta) = E\left[ \sum_{t=0}^\infty \gamma^t r_t \right]
+Q(s,a)\leftarrow Q(s,a)+\alpha\big[r+\gamma\max_{a'}Q(s',a')-Q(s,a)\big].
 $$
 
-**REINFORCE**:
+$\alpha$ is learning rate.
 
-- Update $\theta$ using gradient ascent:
-  $$
-  \nabla J(\theta) \approx \sum_t \nabla_\theta \log \pi(a_t | s_t; \theta) \cdot G_t
-  $$
-  where $G_t = \sum_{k=t}^\infty \gamma^{k-t} r_k$ is the cumulative reward from time $t$.
+Pros: simple, effective for small discrete problems. 
+Cons: scales poorly to large/continuous spaces (addressed by DQN — deep Q-networks — using neural nets, replay buffers, target networks).
 
-**Pros**:
+### 2) Policy-based methods (REINFORCE)
 
-- Works for continuous actions.
-- Naturally handles stochastic policies.
+Idea: parameterize policy $\pi(a|s;\theta)$ and optimize $J(\theta)$ directly.
 
-**Cons**:
+Policy gradient (REINFORCE) estimator:
+$$
+\nabla J(\theta)\approx\sum_t\nabla_\theta\log\pi(a_t|s_t;\theta)\,G_t,
+$$
+where $G_t=\sum_{k=t}^\infty\gamma^{k-t}r_k$ is the return.
 
-- High variance in updates (slow learning).
-- Needs good exploration.
+Pros: handles continuous actions and stochastic policies. Cons: high variance; often improved with baselines (actor-critic).
 
-**Improvement**: Add a baseline (e.g., value function) to reduce variance (e.g., Actor-Critic methods).
+### 3) Actor–Critic methods
 
-### 3. Actor-Critic Methods
+Combine policy (actor) and value (critic). The critic estimates a value (or advantage) to reduce variance of policy updates.
 
-**Idea**: Combine value-based (critic) and policy-based (actor) approaches.
+Advantage function: $A(s,a)=Q(s,a)-V(s)$.
+Actor Update: $\nabla_\theta \log \pi(a|s; \theta) \cdot A(s, a)$
+Actor update uses $A(s,a)$ as the learning signal; critic is trained to minimize TD error.
 
-- **Actor**: Learns policy $\pi(a|s; \theta)$.
-- **Critic**: Learns value function $V(s)$ or $Q(s, a)$ to guide the actor.
+Actor–critic methods (A2C, PPO, A3C, etc.) strike a practical balance between stability and performance.
 
-**Advantage Actor-Critic (A2C)**:
+## Exploration vs exploitation
 
-- Use advantage function: $A(s, a) = Q(s, a) - V(s)$.
-- Update actor: $\nabla_\theta \log \pi(a|s; \theta) \cdot A(s, a)$.
-- Update critic: Minimize TD error.
+Agents must explore to discover rewards but exploit known good actions. Common strategies:
 
-**Pros**:
+- $\epsilon$-greedy: with probability $\epsilon$ take a random action.
+- Softmax / Boltzmann: sample actions proportionally to preferences. based on $Q%-value or policy probabilities.
+- Upper Confidence Bound (UCB): Prioritise actions with high uncertaininty;balance mean and uncertainty in action selection.
+- Thompson Sampling: sample from posterior over models/policies.
 
-- Lower variance than REINFORCE.
-- Scales to complex tasks.
+## Practical challenges
 
-**Cons**:
-
-- More complex to implement.
-- Sensitive to hyperparameters.
-
-### Exploration vs. Exploitation
-
-**Problem**: Agent must balance trying new actions (exploration) vs. using known good actions (exploitation).
-
-**Solutions**:
-
-- **$\epsilon$-greedy**: Pick random action with probability $\epsilon$, else best action.
-- **Softmax**: Sample actions based on $Q$-values or policy probabilities.
-- **Upper Confidence Bound (UCB)**: Prioritize actions with high uncertainty.
-- **Thompson Sampling**: Sample from a posterior over policies.
-
-## Challenges in RL
-
-- **Sparse Rewards**: Hard to learn when rewards are rare (e.g., winning a long game).
-  - **Fix**: Reward shaping, curiosity-driven exploration.
-- **Sample Efficiency**: RL needs tons of interactions.
-  - **Fix**: Replay buffers, off-policy learning, model-based RL.
-- **Non-Stationarity**: Environment or policy changes during learning.
-  - **Fix**: Target networks, gradual policy updates.
-- **Credit Assignment**: Which actions caused the reward?
-  - **Fix**: Discounting, eligibility traces.
+- Sparse Rewards — Hard to learn when rewards are rare.
+  **Fix**: use Reward shaping or intrinsic curiosity.
+- Sample Efficiency — Need tons of interactions.
+  **Fix**: use Replay buffers, off-policy methods, or model-based approaches.
+- Non-stationarity — Environment changes during learning
+  **Fix**: stabilize with target networks, Slower updates.
+- Credit Assignment — Which action cause the reward?
+  **Fix**: handled via discounting, eligibility traces, or advantage estimators.
 
 ## Practical Tips
 
-- **Start Simple**: Test on small environments (e.g., GridWorld, CartPole).
-- **Normalize Inputs**: Standardize states/rewards for stability.
-- **Tune Hyperparameters**: Learning rate, discount factor $\gamma$, exploration rate $\epsilon$.
-- **Use Frameworks**: Try Stable-Baselines3, Ray/RLlib, or OpenAI Gym.
-- **Monitor Metrics**: Track cumulative reward, policy entropy, value estimates.
+- Start with simple environments (e.g. CartPole, MountainCar, GridWorld).
+- Normalize inputs where appropriate state/rewards for stability.
+- Carefully tune hyperparameters: learning rate, discount factor $\gamma$, exploration rate/schedule $epsilon$.
+- Use established libraries: Stable-Baselines3, RLlib, Gym / Gymnasium.
+- Monitor metrics: Track cumulative rewards and episodic return, loss curves, policy entropy, value estimates.
 
-## Why It Matters
+## Why it matters
 
-- **Real-World Applications**: Robotics, game AI, autonomous driving, resource management.
-- **Flexibility**: Handles sequential decision-making where supervised learning fails.
-- **Foundation for AGI**: Learning from interaction is closer to how humans learn.
+- Applications: robotics, games, autonomous systems, resource allocation.
+- RL addresses sequential decision-making beyond supervised learning.
+- Learning from interaction is a core ingredient for more general intelligence.
