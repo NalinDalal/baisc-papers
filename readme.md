@@ -14,5 +14,3 @@ we read about [Generalized Linear Models](./generalized-linear-model.md)
 [unsupervised](unsupervised.md)
 
 [reinforcement](reinforcement.md)
-
-[refer this playlist as well with book](https://www.youtube.com/playlist?list=PLKnIA16_Rmvbr7zKYQuBfsVkjoLcJgxHH)
