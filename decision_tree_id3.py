@@ -8,11 +8,23 @@ import math
 from collections import Counter, defaultdict
 
 def entropy(class_labels):
+    """
+
+    :param class_labels: 
+
+    """
     total = len(class_labels)
     counts = Counter(class_labels)
     return -sum((count/total) * math.log2(count/total) for count in counts.values() if count)
 
 def information_gain(data, labels, feature_index):
+    """
+
+    :param data: param labels:
+    :param feature_index: param labels:
+    :param labels: 
+
+    """
     total_entropy = entropy(labels)
     feature_values = [row[feature_index] for row in data]
     value_subsets = defaultdict(list)
@@ -25,9 +37,21 @@ def information_gain(data, labels, feature_index):
     return total_entropy - weighted_entropy
 
 def majority_class(labels):
+    """
+
+    :param labels: 
+
+    """
     return Counter(labels).most_common(1)[0][0]
 
 def id3(data, labels, feature_names):
+    """
+
+    :param data: param labels:
+    :param feature_names: param labels:
+    :param labels: 
+
+    """
     # If all labels are the same, return that label
     if len(set(labels)) == 1:
         return labels[0]
@@ -52,6 +76,12 @@ def id3(data, labels, feature_names):
     return tree
 
 def print_tree(tree, indent=""):
+    """
+
+    :param tree: param indent:  (Default value = "")
+    :param indent: Default value = "")
+
+    """
     if not isinstance(tree, dict):
         print(indent + "->", tree)
         return
