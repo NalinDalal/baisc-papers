@@ -1,4 +1,4 @@
-# Linear Regression
+# [Linear Regression](https://galton.org/essays/1880-1889/galton-1886-family-likeness-stature.pdf)
 
 read the 1st paper , well here is summary of what i read, understood and learnt
 

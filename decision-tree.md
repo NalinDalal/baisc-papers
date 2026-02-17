@@ -1,4 +1,4 @@
-# Decision Trees
+# [Decision Trees: Quinlan (1986)](https://hunch.net/~coms-4771/quinlan.pdf)
 
 It began as an attempt to formalize reasoning — how can a machine learn a rule that maps observed features to outcomes? In the mid-1980s, knowledge-based expert systems required hundreds or thousands of rules, but elucidating them through manual interviews proceeded at a rate of mere rules per person-day. This "bottleneck problem" motivated the search for automated knowledge acquisition through inductive learning from examples.
 
